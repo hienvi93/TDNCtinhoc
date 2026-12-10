@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Tin Học — Giảng viên Công Hiện Ví</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <script>
+    // ============================================================
+    // 1. CẤU HÌNH TÊN MÔN HỌC
+    // ============================================================
+    const COURSE_INFO = {
+      TEN_MON:    "TIN HỌC",
+      GIANG_VIEN: "Giảng viên Công Hiện Ví"
+    };
+
+    // ============================================================
+    // 2. CẤU HÌNH LINK CHỨC NĂNG (4 NHÓM)
+    // ============================================================
+    const LINKS = {
+      // Nhóm 1: Điểm danh & Học trực tuyến
+      DIEM_DANH:          "https://docs.google.com/spreadsheets/d/1lj0i5hFiO5xVhwHBRwjAdLFQUfIqY96KeSqlwRht9xI/edit?usp=sharing",
+      HOC_TRUC_TUYEN:     "https://meet.google.com/meet/dvv-jhur-jjh",
+
+      // Nhóm 2: Bài tập thực hành & Nộp bài
+      BAI_TAP_THUC_HANH:  "https://docs.google.com/document/d/1MkC8AectwkrE6x-H_hQA46Kjw_G1c-fG/edit?usp=sharing&ouid=115356530274911342714&rtpof=true&sd=true",
+      NOP_BAI:            "https://drive.google.com/drive/folders/1k3m0xZ43edTlYs7-zNX7hpmhFwplTcb4?usp=sharing",
+
+      // Nhóm 3: Ôn tập trắc nghiệm & Kiểm tra
+      ON_TAP_TRAC_NGHIEM: "https://forms.gle/vUJnvyUfUFu9c5raA",
+      KIEM_TRA:           "https://tinhoc.hienvi.io.vn/ki%E1%BB%83m-tra",
+
+      // Nhóm 4: Giáo trình / Tài liệu tham khảo
+      TAILIEU_TRUNG_CAP:  "https://drive.google.com/file/d/1_mmX5UAbttyb7fHBfRocj0greVq5Jhyl/view?usp=sharing",
+      TAILIEU_CAO_DANG:   "https://drive.google.com/file/d/1ICQfb67BJE9GLACDgogyz0jzdIXfLwwZ/view?usp=sharing"
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #020B1A;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 24px 28px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    /* 1. ẢNH BÌA (HERO BANNER) */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 36px;
+      background-color: #020B1A;
+      background-image: linear-gradient(135deg, rgba(2, 11, 26, 0.45) 0%, rgba(4, 64, 185, 0.25) 100%),
+                        url('https://lh3.googleusercontent.com/d/1tHbUWAnYm8ANqMM57FUditLvDJ9h3auA');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 30px rgba(4, 64, 185, 0.16);
+    }
+
+    .course-title {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: clamp(28px, 4.4vw, 50px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.25;
+      background: linear-gradient(180deg, #ffffff 45%, #DCE3EC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(2, 11, 26, 0.8));
+      padding-left: 6%;
+    }
+
+    /* 2. BỐ CỤC 4 NHÓM CHỨC NĂNG */
+    .dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .group-box {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px 20px;
+      transition: all 0.25s ease;
+    }
+
+    /* Nhóm 1: Điểm danh & Học trực tuyến (Cyan sáng #47D4FA) */
+    .group-cyan {
+      border: 2px solid #47D4FA;
+    }
+    .group-cyan .card {
+      border: 1.5px solid #47D4FA;
+    }
+    .group-cyan .card:hover {
+      border-color: #11C5FB;
+      box-shadow: 0 10px 24px rgba(17, 197, 251, 0.18);
+    }
+
+    /* Nhóm 2: Bài tập (Xanh dương chủ đạo #026BEE) */
+    .group-primary {
+      border: 2px solid #026BEE;
+    }
+    .group-primary .card {
+      border: 1.5px solid rgba(2, 107, 238, 0.45);
+    }
+    .group-primary .card:hover {
+      border-color: #026BEE;
+      box-shadow: 0 10px 24px rgba(2, 107, 238, 0.16);
+    }
+
+    /* Nhóm 3: Ôn tập & Kiểm tra (Xanh dương đậm #0440B9) */
+    .group-deep {
+      border: 2px solid #0440B9;
+    }
+    .group-deep .card {
+      border: 1.5px solid rgba(4, 64, 185, 0.42);
+    }
+    .group-deep .card:hover {
+      border-color: #0440B9;
+      box-shadow: 0 10px 24px rgba(4, 64, 185, 0.16);
+    }
+
+    /* Nhóm 4: Giáo trình (Xanh cyan nhấn #11C5FB) */
+    .group-sky {
+      border: 2px solid #11C5FB;
+    }
+    .group-sky .card {
+      border: 1.5px solid rgba(17, 197, 251, 0.55);
+    }
+    .group-sky .card:hover {
+      border-color: #026BEE;
+      box-shadow: 0 10px 24px rgba(17, 197, 251, 0.18);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    /* Thẻ chức năng */
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px 14px 18px;
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: #ffffff;
+    }
+
+    .card:active {
+      transform: translateY(-1px) scale(0.98);
+      transition: transform 0.08s ease;
+    }
+
+    .icon-box {
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      background: transparent;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover .icon-box { transform: scale(1.08); }
+    .icon-box img,
+    .icon-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #020B1A;
+      margin-bottom: 5px;
+      line-height: 1.3;
+      letter-spacing: 0.25px;
+    }
+    .sub {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* 3. CHÂN TRANG (FOOTER) */
+    .footer-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 26px 36px;
+      display: grid;
+      grid-template-columns: auto 1.4fr 1.2fr;
+      align-items: center;
+      gap: 28px;
+      color: #ffffff;
+      background-color: #020B1A;
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(17, 197, 251, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(2, 107, 238, 0.24) 0%, transparent 50%),
+        linear-gradient(rgba(71, 212, 250, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71, 212, 250, 0.06) 1px, transparent 1px),
+        linear-gradient(135deg, #020B1A 0%, #0440B9 100%);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+      border: 1px solid rgba(71, 212, 250, 0.25);
+      box-shadow: 0 10px 28px rgba(2, 11, 26, 0.25);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-logo img {
+      height: 92px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(17, 197, 251, 0.35));
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .contact-heading { font-size: 16px; font-weight: 700; color: #ffffff; }
+    .contact-line { font-size: 14.5px; color: #DCE3EC; }
+    .contact-line a { color: #47D4FA; text-decoration: none; font-weight: 500; }
+    .contact-line a:hover { text-decoration: underline; color: #ffffff; }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(71, 212, 250, 0.4);
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .icon-circle:hover {
+      transform: translateY(-3px) scale(1.06);
+      background: rgba(255, 255, 255, 0.24);
+      border-color: #11C5FB;
+      box-shadow: 0 8px 18px rgba(17, 197, 251, 0.38);
+    }
+    .icon-circle:active { transform: scale(0.95); }
+    .icon-circle svg { width: 20px; height: 20px; fill: #ffffff; }
+    .icon-circle img { width: 24px; height: 24px; object-fit: contain; border-radius: 50%; }
+
+    .footer-note {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .internal-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    .wish-text {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ff4d4f;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 4. POP-UP LIÊN HỆ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 11, 26, 0.68);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 12px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      color: #020B1A;
+      border-radius: 18px;
+      padding: 22px 24px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.2s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-title { font-size: 14px; font-weight: 800; color: #026BEE; margin-bottom: 6px; letter-spacing: 0.4px; }
+    .modal-value { font-size: 20px; font-weight: 800; color: #020B1A; margin-bottom: 16px; word-break: break-all; }
+    .modal-actions { display: flex; gap: 8px; justify-content: center; }
+    .m-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .m-primary { background: #026BEE; color: #ffffff; }
+    .m-primary:hover { background: #0440B9; }
+    .m-secondary { background: #DCE3EC; color: #020B1A; }
+    .m-secondary:hover { background: #cbd5e1; }
+
+    /* 5. RESPONSIVE */
+    @media (max-width: 820px) {
+      .footer-wrap {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px 20px;
+        gap: 16px;
+      }
+      .footer-contact { align-items: center; }
+      .social-icons { justify-content: center; }
+    }
+    @media (max-width: 560px) {
+      .page-container { padding: 12px 12px 20px; gap: 16px; }
+      .hero-banner { min-height: 165px; padding: 18px; border-radius: 16px; }
+      .course-title { padding-left: 0; letter-spacing: 1.5px; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .group-box { padding: 12px; border-radius: 18px; }
+      .icon-box { width: 66px; height: 66px; }
+      .title { font-size: 13px; }
+      .sub { font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- PHẦN 1: ẢNH BÌA -->
+  <header class="hero-banner">
+    <h1 class="course-title" id="banner-course-title">TIN HỌC</h1>
+  </header>
+
+  <!-- PHẦN 2: BẢNG 8 CHỨC NĂNG CHIA 4 NHÓM (2 + 2 + 2 + 2) -->
+  <main class="dashboard">
+    <!-- NHÓM 1: ĐIỂM DANH & HỌC TRỰC TUYẾN -->
+    <section class="group-box group-cyan">
+      <div class="grid-2">
+        <a class="card" data-key="DIEM_DANH" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/195E9a-8nWAc1jzcrc2A6IgyX5y9qXw19" alt="Điểm danh"></div>
+          <div class="title">ĐIỂM DANH</div>
+          <div class="sub">Điểm danh trong 15 phút</div>
+        </a>
+
+        <a class="card" data-key="HOC_TRUC_TUYEN" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1cA7Z65UPXF8mgmmNThac1udgm-EWsgdp" alt="Học trực tuyến"></div>
+          <div class="title">HỌC TRỰC TUYẾN</div>
+          <div class="sub">Vào lớp trực tuyến</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- NHÓM 2: BÀI TẬP THỰC HÀNH & NỘP BÀI -->
+    <section class="group-box group-primary">
+      <div class="grid-2">
+        <a class="card" data-key="BAI_TAP_THUC_HANH" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1FrFdbuTXGfJLHTPzWyK5Cf5OCjRskTtp" alt="Bài tập thực hành"></div>
+          <div class="title">BÀI TẬP THỰC HÀNH</div>
+          <div class="sub">Bài tập thực hành Tin học</div>
+        </a>
+
+        <a class="card" data-key="NOP_BAI" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1U9Wkgl0sxgAHfQAjt-piA7Brele9JPZm" alt="Nộp bài"></div>
+          <div class="title">NỘP BÀI</div>
+          <div class="sub">Tải lên bài làm</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- NHÓM 3: ÔN TẬP TRẮC NGHIỆM & KIỂM TRA -->
+    <section class="group-box group-deep">
+      <div class="grid-2">
+        <a class="card" data-key="ON_TAP_TRAC_NGHIEM" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1_4sNz7EAHWe_PP7A1rmXMsnq6eZalL5b" alt="Ôn tập trắc nghiệm"></div>
+          <div class="title">ÔN TẬP TRẮC NGHIỆM</div>
+          <div class="sub">Luyện tập câu hỏi trắc nghiệm</div>
+        </a>
+
+        <a class="card" data-key="KIEM_TRA" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box">
+            <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="examBoard" x1="20" y1="14" x2="76" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#026BEE"/>
+                  <stop offset="1" stop-color="#0440B9"/>
+                </linearGradient>
+                <linearGradient id="examSheet" x1="26" y1="22" x2="70" y2="76" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFFFF"/>
+                  <stop offset="1" stop-color="#E6F4FF"/>
+                </linearGradient>
+                <linearGradient id="examBadge" x1="54" y1="52" x2="82" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#47D4FA"/>
+                  <stop offset="1" stop-color="#026BEE"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="48" cy="85" rx="28" ry="4.5" fill="#026BEE" fill-opacity="0.16"/>
+              <rect x="20" y="16" width="56" height="64" rx="10" fill="url(#examBoard)"/>
+              <rect x="25" y="22" width="46" height="52" rx="6" fill="url(#examSheet)"/>
+              <rect x="36" y="11" width="24" height="10" rx="5" fill="#11C5FB"/>
+              <circle cx="48" cy="16" r="2.2" fill="#FFFFFF"/>
+              <rect x="32" y="31" width="24" height="3.5" rx="1.75" fill="#026BEE"/>
+              <rect x="32" y="39" width="32" height="3" rx="1.5" fill="#93C5FD"/>
+              <rect x="32" y="46" width="28" height="3" rx="1.5" fill="#93C5FD"/>
+              <rect x="32" y="53" width="20" height="3" rx="1.5" fill="#93C5FD"/>
+              <circle cx="67" cy="66" r="14" fill="url(#examBadge)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M61 66.2L65.2 70.4L73.5 61.8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="title">KIỂM TRA</div>
+          <div class="sub">Làm bài kiểm tra đánh giá</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- NHÓM 4: GIÁO TRÌNH / TÀI LIỆU THAM KHẢO -->
+    <section class="group-box group-sky">
+      <div class="grid-2">
+        <a class="card" data-key="TAILIEU_TRUNG_CAP" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1d8Knuixsj3fEBRkLObhms3_-8hOZQ1s0" alt="Tài liệu tham khảo Tin học - Trung cấp"></div>
+          <div class="title">TÀI LIỆU THAM KHẢO<br>TIN HỌC — TRUNG CẤP</div>
+          <div class="sub">Giáo trình và tài liệu hệ Trung cấp</div>
+        </a>
+
+        <a class="card" data-key="TAILIEU_CAO_DANG" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1d8Knuixsj3fEBRkLObhms3_-8hOZQ1s0" alt="Tài liệu tham khảo Tin học - Cao đẳng"></div>
+          <div class="title">TÀI LIỆU THAM KHẢO<br>TIN HỌC — CAO ĐẲNG</div>
+          <div class="sub">Giáo trình và tài liệu hệ Cao đẳng</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- PHẦN 3: CHÂN TRANG (FOOTER) -->
+  <footer class="footer-wrap">
+    <div class="footer-logo">
+      <img src="https://lh3.googleusercontent.com/d/1wirfKbwu7TzHsJWjbmyHqHelXT0VrSK2" alt="CVH HIEN VI">
+    </div>
+
+    <div class="footer-contact">
+      <div class="contact-heading">Liên hệ:</div>
+      <div class="contact-line" id="footer-lecturer">Giảng viên Công Hiện Ví</div>
+      <div class="contact-line">Email: <a href="mailto:conghienvi@gmail.com">conghienvi@gmail.com</a></div>
+
+      <div class="social-icons">
+        <button class="icon-circle" type="button" title="Số điện thoại" aria-label="Số điện thoại" onclick="openModal('phone')">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </button>
+
+        <button class="icon-circle" type="button" title="Zalo" aria-label="Zalo" onclick="openModal('zalo')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo">
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <div class="internal-title">TRANG HỌC TẬP NỘI BỘ</div>
+      <div class="wish-text">CHÚC CÁC BẠN HỌC TẬP THẬT TỐT</div>
+    </div>
+  </footer>
+</div>
+
+<!-- POP-UP ĐIỆN THOẠI -->
+<div class="modal-overlay" id="modal-phone" onclick="closeModal(event, 'phone')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-title">SỐ ĐIỆN THOẠI GIẢNG VIÊN</div>
+    <div class="modal-value">0767821219</div>
+    <div class="modal-actions">
+      <a class="m-btn m-primary" href="tel:0767821219">Gọi ngay</a>
+      <button class="m-btn m-secondary" id="copy-phone" onclick="copyText('0767821219', 'copy-phone')">Sao chép</button>
+      <button class="m-btn m-secondary" onclick="document.getElementById('modal-phone').classList.remove('active')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- POP-UP ZALO -->
+<div class="modal-overlay" id="modal-zalo" onclick="closeModal(event, 'zalo')">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-title">KẾT NỐI ZALO GIẢNG VIÊN</div>
+    <div class="modal-value" style="font-size: 16px;">http://zalo.me/84767821219</div>
+    <div class="modal-actions">
+      <a class="m-btn m-primary" href="http://zalo.me/84767821219" target="_blank" rel="noopener noreferrer">Mở Zalo</a>
+      <button class="m-btn m-secondary" id="copy-zalo" onclick="copyText('http://zalo.me/84767821219', 'copy-zalo')">Sao chép</button>
+      <button class="m-btn m-secondary" onclick="document.getElementById('modal-zalo').classList.remove('active')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tự động cập nhật Tên môn học lên Banner và Tiêu đề tab trình duyệt
+  if (COURSE_INFO.TEN_MON) {
+    document.getElementById('banner-course-title').textContent = COURSE_INFO.TEN_MON;
+    document.title = COURSE_INFO.TEN_MON + " — " + COURSE_INFO.GIANG_VIEN;
+  }
+  if (COURSE_INFO.GIANG_VIEN) {
+    document.getElementById('footer-lecturer').textContent = COURSE_INFO.GIANG_VIEN;
+  }
+
+  // Tự động gắn 8 đường link vào các nút chức năng
+  document.querySelectorAll('.card[data-key]').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (LINKS[key]) el.href = LINKS[key];
+  });
+
+  function openModal(type) {
+    document.getElementById('modal-' + type).classList.add('active');
+  }
+  function closeModal(e, type) {
+    if (e.target.id === 'modal-' + type) {
+      document.getElementById('modal-' + type).classList.remove('active');
+    }
+  }
+  function copyText(text, btnId) {
+    navigator.clipboard.writeText(text);
+    const btn = document.getElementById(btnId);
+    const old = btn.innerText;
+    btn.innerText = 'Đã chép ✓';
+    setTimeout(() => { btn.innerText = old; }, 1800);
+  }
+</script>
+</body>
+</html>
